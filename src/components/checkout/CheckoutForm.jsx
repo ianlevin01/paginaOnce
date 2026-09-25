@@ -3,13 +3,8 @@ import { useState } from "react";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import {
-  CheckCircle2, ArrowLeft, Plus, Minus, Trash2,
-  LogIn, UserPlus
-} from "lucide-react";
-import AuthModal from "../auth/AuthModal";
+import { CheckCircle2, ArrowLeft, Plus, Minus, Trash2 } from "lucide-react";
 import InactiveProductsModal from "./InactiveProductsModal";
-import CartRecommendations from "./CartRecommendations";
 
 const API_URL    = import.meta.env.VITE_API_URL ?? "https://gestionmayorista.online";
 const NEGOCIO_ID = "00000000-0000-0000-0000-000000000001";
@@ -59,12 +54,9 @@ export default function CheckoutForm() {
   const [step,            setStep]            = useState("form");
   const [loading,         setLoading]         = useState(false);
   const [error,           setError]           = useState(null);
-  const [showAuthModal,   setShowAuthModal]   = useState(false);
   const [inactiveProducts, setInactiveProducts] = useState([]);
   const [showInactiveModal, setShowInactiveModal] = useState(false);
   const [checkingProducts, setCheckingProducts] = useState(false);
-  // guestChosen: false = mostrando pantalla de elección, true = mostrando formulario
-  const [guestChosen,     setGuestChosen]     = useState(false);
   const [submitAttempted, setSubmitAttempted] = useState(false);
 
   const [form, setForm] = useState({
@@ -84,14 +76,8 @@ export default function CheckoutForm() {
   const hasFirstName = form.firstName.trim().length > 0;
   const hasLastName  = form.lastName.trim().length > 0;
   const hasContact   = form.email.trim().length > 0 || form.whatsapp.trim().length > 0;
-  const guestValid   = isLoggedIn || (guestChosen && hasFirstName && hasLastName && hasContact);
+  const guestValid   = isLoggedIn || (hasFirstName && hasLastName && hasContact);
   const canSubmit    = !loading && cartItems.length > 0 && guestValid;
-
-  // Avanzar al formulario guest y volver al tope de la página
-  const handleContinueAsGuest = () => {
-    setGuestChosen(true);
-    window.scrollTo({ top: 0, behavior: "instant" });
-  };
 
   // Validar que todos los productos sean activos
   const validateProductsActive = async () => {
@@ -157,10 +143,6 @@ export default function CheckoutForm() {
   };
 
   const handleSubmit = async () => {
-    if (!isLoggedIn && !guestChosen) {
-      handleContinueAsGuest();
-      return;
-    }
     if (!guestValid) {
       setSubmitAttempted(true);
       return;
@@ -251,11 +233,7 @@ export default function CheckoutForm() {
   }
 
   // Texto del botón mobile
-  const mobileBarLabel = loading
-    ? "Enviando..."
-    : (!isLoggedIn && !guestChosen)
-      ? "Continuar sin cuenta"
-      : "Enviar pedido";
+  const mobileBarLabel = loading ? "Enviando..." : "Enviar pedido";
 
   return (
     <div className="checkout-page">
@@ -311,36 +289,8 @@ export default function CheckoutForm() {
             </div>
           </>
 
-        ) : !guestChosen ? (
-          /* ── Caso B: pantalla de elección (login o guest) ── */
-          <div className="register-prompt">
-            <div className="register-prompt-icon">
-              <UserPlus size={22} />
-            </div>
-            <div className="register-prompt-text">
-              <p className="register-prompt-title">¿Cómo querés continuar?</p>
-              <p className="register-prompt-sub">
-                Iniciá sesión para ver tu historial de pedidos, o continuá sin cuenta.
-              </p>
-            </div>
-            <div className="register-prompt-actions">
-              <button
-                className="register-prompt-btn register-prompt-btn--primary"
-                onClick={() => setShowAuthModal(true)}
-              >
-                <LogIn size={15} /> Ingresar / Registrarse
-              </button>
-              <button
-                className="register-prompt-btn register-prompt-btn--ghost"
-                onClick={handleContinueAsGuest}
-              >
-                Continuar sin cuenta
-              </button>
-            </div>
-          </div>
-
         ) : (
-          /* ── Caso C: formulario guest ── */
+          /* ── Caso B: formulario guest ── */
           <div className="checkout-form">
             <p className="checkout-subtitle">Completá tus datos para confirmar el pedido</p>
 
@@ -426,16 +376,12 @@ export default function CheckoutForm() {
             <span>Total</span>
             <strong>${total.toLocaleString("es-AR")}</strong>
           </div>
-          <button className="submit-order-btn" onClick={handleSubmit} disabled={!canSubmit && guestChosen}>
-            {loading ? "Enviando..." : (!isLoggedIn && !guestChosen) ? "Continuar sin cuenta" : "Enviar pedido"}
+          <button className="submit-order-btn" onClick={handleSubmit} disabled={!canSubmit}>
+            {mobileBarLabel}
           </button>
           <p className="submit-hint">Te contactaremos para confirmar</p>
         </div>
       </div>
-
-      <CartRecommendations cartItems={cartItems} />
-
-      {showAuthModal && <AuthModal onClose={() => setShowAuthModal(false)} />}
 
       {showInactiveModal && (
         <InactiveProductsModal
@@ -454,7 +400,7 @@ export default function CheckoutForm() {
         <button
           className="checkout-mobile-bar-btn"
           onClick={handleSubmit}
-          disabled={loading || (guestChosen && !guestValid)}
+          disabled={loading || !guestValid}
         >
           {mobileBarLabel}
         </button>
