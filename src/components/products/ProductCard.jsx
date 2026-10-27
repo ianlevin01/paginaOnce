@@ -204,6 +204,7 @@ export default function ProductCard({ product, onNeedLogin, style }) {
       <div className="product-body">
         <h3 className="product-name">{product.name}</h3>
         {product.code && <p className="product-code">CÓDIGO: {product.code}</p>}
+        {product.qxb != null && <p className="product-qxb">CANTIDAD POR BULTO: {product.qxb}</p>}
         {product.description && <p className="product-desc">{product.description}</p>}
 
         <div className="product-footer">

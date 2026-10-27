@@ -245,5 +245,6 @@ function normalizeProduct(p) {
     price,
     stock,
     active: p.active ?? true,
+    qxb: p.qxb ?? null,
   };
 }

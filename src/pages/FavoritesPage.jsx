@@ -26,6 +26,7 @@ function normalizeProduct(p) {
     image:       p.images?.[0]?.url ?? null,
     price,
     stock,
+    qxb: p.qxb ?? null,
   };
 }
 
