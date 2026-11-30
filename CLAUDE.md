@@ -19,6 +19,10 @@ The app reads `VITE_API_URL` (defaults to `https://gestionmayorista.online`). Cr
 VITE_API_URL=https://gestionmayorista.online
 ```
 
+### Una misma base de código para varias webs
+
+El mismo repositorio se publica en más de un proyecto de Vercel (ej. Oncepuntos y masXmenos), cada uno con sus propias variables de entorno. La lista completa y comentada está en `.env.example`; `src/config/site.js` las lee y `vite.config.js` ajusta el título y el Pixel de Facebook en `index.html`. Sin variables cargadas la web queda como la tienda principal. Variables: `VITE_PRICE_TIER` (nivel de precio 1-5), `VITE_SITE_ID` (identificador que viaja en el pedido como `sitio_origen`), `VITE_SITE_NAME`, `VITE_LOGO_URL`, `VITE_HERO_IMAGE`, `VITE_COLOR_ACCENT`, `VITE_COLOR_ACCENT_2`, `VITE_META_PIXEL_ID`. Las variables de Vite se fijan al construir: al cambiar una hay que redesplegar. El identificador se guarda en `web_orders.sitio_origen` (NO en `channel`, que usa otro sistema) y el backend solo acepta los valores de su lista (hoy `masxmenos`).
+
 ## Architecture
 
 Spanish-language e-commerce SPA (Oncepuntos). React 19 + Vite + React Router v7. No state management library — everything is React Context.

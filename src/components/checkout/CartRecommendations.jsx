@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { ShoppingCart, Check } from "lucide-react";
 import { useCart } from "../../context/CartContext";
+import { PRICE_TIER } from "../../config/site";
 
 const API_URL    = import.meta.env.VITE_API_URL ?? "https://gestionmayorista.online";
 const NEGOCIO_ID = "00000000-0000-0000-0000-000000000001";
@@ -16,7 +17,7 @@ function setSessionIds(ids) {
 
 function normalizeProduct(p) {
   const prices = p.prices ?? [];
-  const price1 = prices.find((x) => x.price_type === "precio_1");
+  const price1 = prices.find((x) => x.price_type === `precio_${PRICE_TIER}`);
   const price  = parseFloat(price1?.price ?? prices[0]?.price ?? 0);
   return { ...p, price, image: p.images?.[0]?.url ?? null };
 }

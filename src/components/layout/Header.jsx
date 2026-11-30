@@ -6,6 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useNavigate, useLocation } from "react-router-dom";
 import AuthModal from "../auth/AuthModal";
 import OrdersDrawer from "../orders/OrdersDrawer";
+import { LOGO_URL, SITE_NAME } from "../../config/site";
 
 function WhatsAppIcon() {
   return (
@@ -71,8 +72,16 @@ export default function Header() {
             if (window.location.pathname === "/" && !window.location.search) window.location.reload();
             else navigate("/");
           }}>
-            <span className="logo-mark">●</span>
-            <span className="logo-text">ONCE<strong>PUNTOS</strong></span>
+            {LOGO_URL ? (
+              <img src={LOGO_URL} alt={SITE_NAME} className="logo-img" />
+            ) : (
+              <>
+                <span className="logo-mark">●</span>
+                {import.meta.env.VITE_SITE_NAME
+                  ? <span className="logo-text"><strong>{SITE_NAME}</strong></span>
+                  : <span className="logo-text">ONCE<strong>PUNTOS</strong></span>}
+              </>
+            )}
           </div>
 
           <div className="header-actions">

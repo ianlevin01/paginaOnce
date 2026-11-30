@@ -4,6 +4,7 @@ import { ChevronUp } from "lucide-react";
 import FilterBar from "../components/products/FilterBar";
 import ProductGrid from "../components/products/ProductGrid";
 import AuthModal from "../components/auth/AuthModal";
+import { HERO_IMAGE, SITE_NAME, PRICE_TIER } from "../config/site";
 
 const API_URL    = import.meta.env.VITE_API_URL ?? "https://gestionmayorista.online";
 const NEGOCIO_ID = "00000000-0000-0000-0000-000000000001";
@@ -172,7 +173,7 @@ export default function ShopPage() {
   return (
     <main className="shop-main">
       <div className="shop-hero">
-        <img src="/banner.png" alt="Oncepuntos" className="hero-banner" />
+        <img src={HERO_IMAGE} alt={SITE_NAME} className="hero-banner" />
       </div>
 
       <div className="shop-content" ref={contentRef}>
@@ -226,8 +227,7 @@ export default function ShopPage() {
 
 function normalizeProduct(p) {
   const prices  = p.prices ?? [];
-  const tier    = import.meta.env.VITE_PRICE_TIER || "1";
-  const price1  = prices.find((x) => x.price_type === `precio_${tier}`);
+  const price1  = prices.find((x) => x.price_type === `precio_${PRICE_TIER}`);
   const price   = parseFloat(price1?.price ?? prices[0]?.price ?? 0);
   const stockArr = p.stock ?? [];
   const stock   = stockArr.length === 0

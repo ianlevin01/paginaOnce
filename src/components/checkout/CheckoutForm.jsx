@@ -5,6 +5,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { CheckCircle2, ArrowLeft, Plus, Minus, Trash2 } from "lucide-react";
 import InactiveProductsModal from "./InactiveProductsModal";
+import { SITE_ID } from "../../config/site";
 
 const API_URL    = import.meta.env.VITE_API_URL ?? "https://gestionmayorista.online";
 const NEGOCIO_ID = "00000000-0000-0000-0000-000000000001";
@@ -160,6 +161,8 @@ export default function CheckoutForm() {
     try {
       const body = {
         negocio_id: NEGOCIO_ID,
+        // Identifica la web de origen del pedido (vacío en la tienda principal)
+        ...(SITE_ID ? { sitio_origen: SITE_ID } : {}),
         items: cartItems.map((item) => ({
           product_id: item.id,
           name:       item.name,
