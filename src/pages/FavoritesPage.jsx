@@ -4,7 +4,7 @@ import { Heart, ShoppingBag, LogIn } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import ProductCard from "../components/products/ProductCard";
 import AuthModal from "../components/auth/AuthModal";
-import { PRICE_TIER } from "../config/site";
+import { PRICE_TIER, tiendaQS } from "../config/site";
 
 const API_URL    = import.meta.env.VITE_API_URL ?? "https://gestionmayorista.online";
 const NEGOCIO_ID = "00000000-0000-0000-0000-000000000001";
@@ -48,7 +48,7 @@ export default function FavoritesPage() {
     const ids = [...favorites];
     Promise.all(
       ids.map((id) =>
-        fetch(`${API_URL}/api/products/${id}?negocio_id=${NEGOCIO_ID}`)
+        fetch(`${API_URL}/api/products/${id}?negocio_id=${NEGOCIO_ID}${tiendaQS()}`)
           .then((r) => r.ok ? r.json() : null)
           .catch(() => null)
       )

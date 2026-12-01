@@ -6,7 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useNavigate, useLocation } from "react-router-dom";
 import AuthModal from "../auth/AuthModal";
 import OrdersDrawer from "../orders/OrdersDrawer";
-import { LOGO_URL, SITE_NAME } from "../../config/site";
+import { LOGO_URL, SITE_NAME, HAS_OWN_NAME, IS_TENANT } from "../../config/site";
 
 function WhatsAppIcon() {
   return (
@@ -54,7 +54,8 @@ export default function Header() {
 
   return (
     <>
-      <div className="topbar">
+      {/* La dirección y el WhatsApp son de Oncepuntos: las tiendas de la plataforma no muestran esta barra */}
+      {!IS_TENANT && <div className="topbar">
         <div className="topbar-inner">
           <span className="topbar-item">
             <MapPin size={14} />
@@ -65,7 +66,7 @@ export default function Header() {
             1138385284
           </a>
         </div>
-      </div>
+      </div>}
       <header className="header">
         <div className="header-inner">
           <div className="logo" style={{ cursor: "pointer" }} onClick={() => {
@@ -77,7 +78,7 @@ export default function Header() {
             ) : (
               <>
                 <span className="logo-mark">●</span>
-                {import.meta.env.VITE_SITE_NAME
+                {HAS_OWN_NAME
                   ? <span className="logo-text"><strong>{SITE_NAME}</strong></span>
                   : <span className="logo-text">ONCE<strong>PUNTOS</strong></span>}
               </>

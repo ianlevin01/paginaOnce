@@ -9,6 +9,7 @@ import ShopPage from "./pages/ShopPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import FavoritesPage from "./pages/FavoritesPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
+import { IS_TENANT } from "./config/site";
 import "./App.css";
 
 function AppInner() {
@@ -23,7 +24,8 @@ function AppInner() {
         <Route path="/favoritos"     element={<FavoritesPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
       </Routes>
-      {pathname !== "/checkout" && <ChatBot />}
+      {/* El asistente habla en nombre de Oncepuntos: las tiendas de la plataforma no lo muestran */}
+      {pathname !== "/checkout" && !IS_TENANT && <ChatBot />}
     </>
   );
 }

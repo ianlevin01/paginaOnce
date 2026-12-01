@@ -4,7 +4,7 @@ import { ChevronUp } from "lucide-react";
 import FilterBar from "../components/products/FilterBar";
 import ProductGrid from "../components/products/ProductGrid";
 import AuthModal from "../components/auth/AuthModal";
-import { HERO_IMAGE, SITE_NAME, PRICE_TIER } from "../config/site";
+import { HERO_IMAGE, SITE_NAME, PRICE_TIER, TENANT_SLUG, tiendaQS } from "../config/site";
 
 const API_URL    = import.meta.env.VITE_API_URL ?? "https://gestionmayorista.online";
 const NEGOCIO_ID = "00000000-0000-0000-0000-000000000001";
@@ -122,9 +122,10 @@ export default function ShopPage() {
 
     let url;
     if (debouncedSearch) {
-      url = `${API_URL}/api/products/search?name=${encodeURIComponent(debouncedSearch)}&negocio_id=${NEGOCIO_ID}`;
+      url = `${API_URL}/api/products/search?name=${encodeURIComponent(debouncedSearch)}&negocio_id=${NEGOCIO_ID}${tiendaQS()}`;
     } else {
       const params = new URLSearchParams({ limit: PAGE_SIZE, offset, negocio_id: NEGOCIO_ID });
+      if (TENANT_SLUG) params.set("tienda", TENANT_SLUG);
       if (filters.categoryId) params.set("category_id", filters.categoryId);
       if (filters.sort && filters.sort !== "default") params.set("sort", filters.sort);
       if (debouncedMaxPrice < MAX_PRICE) params.set("max_price", debouncedMaxPrice);
@@ -173,7 +174,18 @@ export default function ShopPage() {
   return (
     <main className="shop-main">
       <div className="shop-hero">
-        <img src={HERO_IMAGE} alt={SITE_NAME} className="hero-banner" />
+        {HERO_IMAGE ? (
+          <img src={HERO_IMAGE} alt={SITE_NAME} className="hero-banner" />
+        ) : (
+          // Tienda de la plataforma sin banner: degradé con su nombre
+          <div className="hero-banner" style={{
+            display: "grid", placeItems: "center", padding: "56px 20px", lineHeight: 1.15,
+            background: "var(--gradient)", color: "#fff", textAlign: "center",
+            fontFamily: "var(--heading)", fontSize: "clamp(28px, 5vw, 52px)", fontWeight: 700,
+          }}>
+            {SITE_NAME}
+          </div>
+        )}
       </div>
 
       <div className="shop-content" ref={contentRef}>

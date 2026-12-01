@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { ShoppingCart, Check } from "lucide-react";
 import { useCart } from "../../context/CartContext";
-import { PRICE_TIER } from "../../config/site";
+import { PRICE_TIER, tiendaQS } from "../../config/site";
 
 const API_URL    = import.meta.env.VITE_API_URL ?? "https://gestionmayorista.online";
 const NEGOCIO_ID = "00000000-0000-0000-0000-000000000001";
@@ -69,7 +69,7 @@ export default function CartRecommendations({ cartItems }) {
     if (getSessionIds() === currentKey) return;
 
     const ids = initialIds.join(",");
-    fetch(`${API_URL}/api/products/cart-recommendations?product_ids=${encodeURIComponent(ids)}&negocio_id=${NEGOCIO_ID}&limit=8`)
+    fetch(`${API_URL}/api/products/cart-recommendations?product_ids=${encodeURIComponent(ids)}&negocio_id=${NEGOCIO_ID}&limit=8${tiendaQS()}`)
       .then((r) => (r.ok ? r.json() : []))
       .then((data) => {
         const normalized = data.map(normalizeProduct);
