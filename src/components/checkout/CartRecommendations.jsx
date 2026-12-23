@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
 import { ShoppingCart, Check } from "lucide-react";
 import { useCart } from "../../context/CartContext";
-import { PRICE_TIER, tiendaQS } from "../../config/site";
+import { PRICE_TIER, NEGOCIO_ID, tiendaQS } from "../../config/site";
 
 const API_URL    = import.meta.env.VITE_API_URL ?? "https://gestionmayorista.online";
-const NEGOCIO_ID = "00000000-0000-0000-0000-000000000001";
 const PLACEHOLDER = "https://placehold.co/400x400?text=Sin+imagen";
 const SESSION_KEY = "reco_dismissed_ids";
 

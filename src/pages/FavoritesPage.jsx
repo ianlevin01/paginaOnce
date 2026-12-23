@@ -4,10 +4,9 @@ import { Heart, ShoppingBag, LogIn } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import ProductCard from "../components/products/ProductCard";
 import AuthModal from "../components/auth/AuthModal";
-import { PRICE_TIER, tiendaQS } from "../config/site";
+import { PRICE_TIER, NEGOCIO_ID, tiendaQS } from "../config/site";
 
 const API_URL    = import.meta.env.VITE_API_URL ?? "https://gestionmayorista.online";
-const NEGOCIO_ID = "00000000-0000-0000-0000-000000000001";
 const PLACEHOLDER = "https://placehold.co/400x400?text=Sin+imagen";
 
 function normalizeProduct(p) {

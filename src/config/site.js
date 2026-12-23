@@ -3,6 +3,13 @@
 // sin configurar nada la web se ve y funciona igual que siempre. Ver .env.example.
 const env = import.meta.env;
 
+// Negocio dueño de esta web: de él salen los productos, las categorías y la lista de precios que se muestran, y a su panel llegan
+// los pedidos. Se configura con VITE_NEGOCIO_ID (el id del negocio en el sistema); sin configurar es el de Oncepuntos.
+// vite.config.js corta el build si la variable está cargada pero no es un id válido (así una web mal configurada no se publica
+// mostrando, por error, el catálogo de Oncepuntos).
+export const NEGOCIO_ID_ONCEPUNTOS = "00000000-0000-0000-0000-000000000001";
+export const NEGOCIO_ID = (env.VITE_NEGOCIO_ID || "").trim().toLowerCase() || NEGOCIO_ID_ONCEPUNTOS;
+
 // Son `let` solo porque una tienda de la plataforma (ver más abajo) los reemplaza una vez, antes de dibujar la web.
 // En Oncepuntos y masXmenos nunca se reasignan.
 // Identificador del sitio que viaja en cada pedido. Vacío = tienda principal (Oncepuntos).

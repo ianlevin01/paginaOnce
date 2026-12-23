@@ -4,10 +4,9 @@ import { ChevronUp } from "lucide-react";
 import FilterBar from "../components/products/FilterBar";
 import ProductGrid from "../components/products/ProductGrid";
 import AuthModal from "../components/auth/AuthModal";
-import { HERO_IMAGE, SITE_NAME, PRICE_TIER, TENANT_SLUG, tiendaQS } from "../config/site";
+import { HERO_IMAGE, SITE_NAME, PRICE_TIER, NEGOCIO_ID, TENANT_SLUG, tiendaQS } from "../config/site";
 
 const API_URL    = import.meta.env.VITE_API_URL ?? "https://gestionmayorista.online";
-const NEGOCIO_ID = "00000000-0000-0000-0000-000000000001";
 const PAGE_SIZE  = 60;
 const MAX_PRICE  = 50000;
 

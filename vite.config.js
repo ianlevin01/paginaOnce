@@ -27,8 +27,19 @@ function htmlPorSitio(env) {
   }
 }
 
+// VITE_NEGOCIO_ID tiene que ser un id de negocio (uuid). Si está mal escrito se corta el build: es preferible que el despliegue falle a que
+// la web se publique con otro catálogo (el de Oncepuntos) o con pedidos yendo a un negocio que no es.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+function validarNegocio(env) {
+  const v = (env.VITE_NEGOCIO_ID || '').trim()
+  if (v && !UUID.test(v)) {
+    throw new Error(`VITE_NEGOCIO_ID no es un id de negocio válido: "${v}". Tiene que verse así: 00000000-0000-0000-0000-000000000001 (o dejarse vacía para usar Oncepuntos).`)
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', 'VITE_')
+  validarNegocio(env)
   return {
     plugins: [react(), htmlPorSitio(env)],
     build: {
