@@ -524,6 +524,8 @@ html { scrollbar-color: rgba(0,0,0,0.32) rgba(0,0,0,0.06); scrollbar-width: thin
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  /* Un nombre con una palabra larga sin espacios (ej. "CARRITO+LUNCHERA+CARTUCHERA") ensanchaba toda su columna de la grilla */
+  overflow-wrap: anywhere;
   margin-bottom: 4px;
   transition: color .2s;
 }
@@ -536,6 +538,7 @@ html { scrollbar-color: rgba(0,0,0,0.32) rgba(0,0,0,0.06); scrollbar-width: thin
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere; /* misma razón que en .product-name */
 }
 
 /* Footer pinned to bottom */
